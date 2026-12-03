@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Artificial Insights — Dec 03, 2026</title>
+    <style>
+      :root {
+        --text: #0f172a;
+        --muted: #64748b;
+        --rule: #e2e8f0;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-soft: #dbeafe;
+        --card: #ffffff;
+        --bg: #f8fafc;
+        --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        --shadow-hover: 0 8px 30px rgba(15, 23, 42, 0.12);
+        --quick-scan: #8b5cf6;
+        --feed: #0891b2;
+        --tool-drop: #059669;
+        --breakdown: #d97706;
+        --field-notes: #4f46e5;
+        --ed-pulse: #db2777;
+        --in-action: #7c3aed;
+        --failure-mode: #dc2626;
+        --try-this: #0d9488;
+        --tinfoil: #d6d3d1;
+        --tinfoil-bg: #1c1917;
+        --tinfoil-card: #292524;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--text);
+        margin: 0;
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      
+      /* Top Bar */
+      .top-bar {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .top-bar a {
+        color: #94a3b8;
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .top-bar a:hover { color: #fff; }
+      .top-bar .date { color: #94a3b8; }
+      
+      /* Container */
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      
+      /* Header */
+      .header {
+        text-align: center;
+        padding: 32px 0 24px;
+      }
+      .header img {
+        max-width: 100%;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      
+      /* Nav Links */
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 2px solid var(--rule);
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 6px;
+        transition: all 0.15s;
+      }
+      .nav-links a:hover { 
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      
+      /* Issue Info */
+      .issue-info {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .issue-info h1 {
+        font-size: 36px;
+        margin: 0 0 8px;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .issue-info .meta {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0;
+      }
+      .issue-info .issue-date {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0 0 8px;
+        font-weight: 600;
+      }
+      .issue-info .meta .icon { margin-right: 6px; }
+      
+      /* Issue Overview */
+      .overview {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow);
+      }
+      .overview h2 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        margin: 0 0 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .overview h2::before {
+        content: "📑";
+        font-size: 14px;
+      }
+      .overview ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .overview li {
+        padding: 0;
+      }
+      .overview a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .overview a:hover { 
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      }
+      .overview a[href="#quick-scan"] { background: #f3e8ff; color: var(--quick-scan); }
+      .overview a[href="#the-feed"] { background: #cffafe; color: var(--feed); }
+      .overview a[href="#tool-drop"] { background: #d1fae5; color: var(--tool-drop); }
+      .overview a[href="#the-breakdown"] { background: #fef3c7; color: var(--breakdown); }
+      .overview a[href="#field-notes"] { background: #e0e7ff; color: var(--field-notes); }
+      .overview a[href="#ed-pulse"] { background: #fce7f3; color: var(--ed-pulse); }
+      .overview a[href="#in-action"] { background: #ede9fe; color: var(--in-action); }
+      .overview a[href="#failure-mode"] { background: #fee2e2; color: var(--failure-mode); }
+      .overview a[href="#tinfoil-files"] { background: #292524; color: #e7e5e4; }
+      .overview a[href="#try-this"] { background: #ccfbf1; color: var(--try-this); }
+      
+      /* Section Header Image */
+      .section-header {
+        margin: 48px 0 20px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .section-header img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      
+      /* Section Divider (fallback for no image) */
+      .section-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 48px 0 20px;
+      }
+      .section-divider h2 {
+        margin: 0;
+        font-size: 26px;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-divider .line {
+        flex: 1;
+        height: 4px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--tool-drop) 0%, transparent 100%);
+      }
+      
+      /* Content Card */
+      .content-card {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 22px 26px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+        border-left: 5px solid var(--accent);
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .content-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+      .content-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .content-card:hover::before {
+        opacity: 1;
+      }
+      .card-quick-scan { border-left-color: var(--quick-scan); }
+      .card-feed { border-left-color: var(--feed); }
+      .card-tool-drop { border-left-color: var(--tool-drop); }
+      .card-breakdown { border-left-color: var(--breakdown); }
+      .card-field-notes { border-left-color: var(--field-notes); }
+      .card-ed-pulse { border-left-color: var(--ed-pulse); }
+      .card-in-action { border-left-color: var(--in-action); }
+      .card-failure-mode { border-left-color: var(--failure-mode); }
+      .tinfoil-files {
+        background: var(--tinfoil-bg);
+        color: #f5f5f4;
+        margin: 48px 0 28px;
+        padding: 8px 18px 22px;
+        border-radius: 16px;
+        border: 1px solid #a8a29e;
+      }
+      .tinfoil-files .section-header {
+        margin: 12px 0 16px;
+      }
+      .tinfoil-files .tinfoil-kicker {
+        margin: 2px 4px 12px;
+        font-size: 22px;
+        line-height: 1.3;
+        color: #fafaf9;
+      }
+      .tinfoil-files .tinfoil-intro {
+        margin: 0 4px 12px;
+        color: #d6d3d1;
+        font-size: 15px;
+      }
+      .tinfoil-files .tinfoil-lesson {
+        margin: 6px 0 8px;
+        padding: 14px 16px;
+        background: #0c0a09;
+        border: 1px solid #a8a29e;
+        border-radius: 10px;
+        color: #f5f5f4;
+        font-size: 15px;
+      }
+      .tinfoil-files .tinfoil-lesson strong {
+        color: #fafaf9;
+      }
+      .tinfoil-files .content-card {
+        background: var(--tinfoil-card);
+        color: #f5f5f4;
+        border-color: #44403c;
+        border-left-color: var(--tinfoil);
+        box-shadow: none;
+      }
+      .tinfoil-files .content-card h3,
+      .tinfoil-files .content-card p,
+      .tinfoil-files .content-card strong {
+        color: #f5f5f4;
+      }
+      .tinfoil-files .content-card p {
+        color: #d6d3d1;
+      }
+      .tinfoil-files .tinfoil-uneasy {
+        margin-top: 14px !important;
+        padding: 12px 14px;
+        background: #1c1917;
+        border-radius: 8px;
+        border: 1px solid #57534e;
+        color: #e7e5e4 !important;
+      }
+      .tinfoil-files .read-more a {
+        color: #e7e5e4;
+      }
+      .tinfoil-files .article-image figcaption,
+      .tinfoil-files .inline-figure figcaption {
+        color: #a8a29e;
+      }
+      .content-card h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .content-card h3 .icon {
+        font-size: 20px;
+      }
+      .content-card h3 a {
+        transition: opacity 0.15s;
+      }
+      .content-card h3 a:hover {
+        opacity: 0.7;
+      }
+      .content-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .content-card p + p {
+        margin-top: 12px;
+      }
+      .card-breakdown p + p {
+        margin-top: 1em;
+      }
+      .content-card h4 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+        color: var(--text);
+      }
+      .content-card h4 + p {
+        margin-top: 0;
+      }
+      .content-card p + h4 {
+        margin-top: 20px;
+      }
+      .source-links {
+        font-size: 13px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--rule);
+      }
+      .source-links a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .source-links a:hover {
+        text-decoration: underline;
+      }
+      
+      /* Quick Scan Items */
+      .quick-scan-item {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 22px 26px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+        border-left: 5px solid var(--quick-scan);
+        transition: all 0.2s ease;
+      }
+      .quick-scan-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+      .quick-scan-item h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        color: var(--text);
+      }
+      .quick-scan-item p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .quick-scan-item p + p {
+        margin-top: 12px;
+      }
+      .quick-scan-item ul,
+      .content-card ul {
+        margin: 12px 0 0;
+        padding-left: 1.2em;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .quick-scan-item li,
+      .content-card li {
+        margin: 0 0 8px;
+      }
+      .quick-scan-item li:last-child,
+      .content-card li:last-child {
+        margin-bottom: 0;
+      }
+      .quick-scan-item ul + p,
+      .content-card ul + p {
+        margin-top: 12px;
+      }
+      
+      /* Read More Links */
+      .read-more {
+        margin-top: 12px !important;
+      }
+      .read-more + .read-more {
+        margin-top: 6px !important;
+      }
+      .read-more a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .read-more a:hover {
+        text-decoration: underline;
+      }
+      .try-this-box .read-more a {
+        color: var(--try-this);
+      }
+      
+      /* My Take styling */
+      .my-take {
+        margin-top: 16px !important;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%);
+        border-radius: 8px;
+        color: var(--text) !important;
+      }
+      .inline-figure .figure-subcaption {
+        margin: 0.35rem 0 0;
+        text-align: center;
+        font-size: 0.92em;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      
+      /* The Lesson styling */
+      .the-lesson {
+        margin-top: 20px;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-radius: 8px;
+        font-size: 15px;
+        color: var(--text);
+        clear: both;
+      }
+      
+      /* Try This Box */
+      .try-this-box {
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        border: 2px solid var(--try-this);
+        border-radius: 14px;
+        padding: 22px 26px;
+        margin: 20px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .try-this-box::before {
+        content: "💡";
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        font-size: 48px;
+        opacity: 0.15;
+      }
+      .try-this-box h3 {
+        color: var(--try-this);
+        margin: 0 0 12px;
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .try-this-box h3::before {
+        content: "→";
+        font-weight: bold;
+      }
+      .try-this-box p {
+        margin: 0;
+        color: var(--text);
+        font-size: 15px;
+      }
+      .try-this-box code {
+        background: rgba(13, 148, 136, 0.15);
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-family: "Consolas", monospace;
+      }
+      .try-this-demo {
+        clear: both;
+        margin: 16px 0;
+      }
+      .try-this-demo img {
+        display: block;
+        max-width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--rule);
+        box-shadow: var(--shadow);
+      }
+      .try-this-demo figcaption {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+        font-style: italic;
+      }
+      
+      /* The Prompt styling */
+      .the-prompt {
+        margin: 16px 0;
+        padding: 16px 20px;
+        background: rgba(13, 148, 136, 0.08);
+        border-radius: 10px;
+        border-left: 4px solid var(--try-this);
+      }
+      .the-prompt .prompt-label {
+        font-weight: 700;
+        color: var(--try-this);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0 0 10px;
+      }
+      .the-prompt blockquote {
+        margin: 0;
+        font-style: italic;
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .why-it-works {
+        margin-top: 14px !important;
+        font-size: 14px;
+        color: var(--muted) !important;
+      }
+      
+      /* How can AI help me? (follow-up tasks, inside Try This) */
+      .follow-up-block {
+        margin: 24px 0 20px;
+        padding: 20px 24px;
+        background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        border: 2px solid #8b5cf6;
+        border-radius: 14px;
+        border-left-width: 6px;
+      }
+      .follow-up-block .follow-up-heading {
+        margin: 0 0 12px;
+        font-size: 17px;
+        color: #6d28d9;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .follow-up-block .follow-up-heading::before {
+        content: "🎯";
+        font-size: 20px;
+      }
+      .follow-up-block .follow-up-tasks {
+        margin: 0;
+        padding-left: 22px;
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .follow-up-block .follow-up-tasks li {
+        margin-bottom: 8px;
+      }
+      .follow-up-block .follow-up-tasks li:last-child {
+        margin-bottom: 0;
+      }
+      
+      /* Article image (float left, text wrap) — optional per item */
+      .content-with-article-image {
+        overflow: auto;
+      }
+      .content-with-article-image::after {
+        content: "";
+        display: table;
+        clear: both;
+      }
+      .article-image {
+        float: left;
+        margin: 0 1.25em 1em 0;
+        max-width: 40%;
+        width: auto;
+      }
+      .article-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--rule);
+        box-shadow: var(--shadow);
+      }
+      .article-image figcaption {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 6px;
+        font-style: italic;
+      }
+      @media (max-width: 600px) {
+        .article-image {
+          float: none;
+          max-width: 100%;
+          margin: 0 auto 1em;
+          display: block;
+        }
+      }
+      .inline-figure {
+        clear: both;
+        float: none;
+        display: block;
+        margin: 1.35rem auto 1.5rem;
+        max-width: min(100%, 520px);
+        width: 100%;
+      }
+      .inline-figure.wide {
+        max-width: 100%;
+      }
+      .inline-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .inline-figure figcaption {
+        text-align: center;
+      }
+      .inline-figure.logo {
+        max-width: 320px;
+      }
+      .chat-line {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--rule);
+      }
+      .chat-mine {
+        background: var(--accent-soft);
+        border-color: #93c5fd;
+        box-shadow: inset 4px 0 0 var(--accent);
+      }
+      .chat-theirs {
+        background: #f8fafc;
+        box-shadow: inset 4px 0 0 #94a3b8;
+      }
+
+      .image-zoom {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+        line-height: 0;
+      }
+      .image-zoom:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 10px;
+      }
+      .image-lightbox {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        max-width: min(96vw, 1100px);
+        max-height: 96vh;
+      }
+      .image-lightbox::backdrop {
+        background: rgba(15, 23, 42, 0.72);
+      }
+      .image-lightbox-inner {
+        position: relative;
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px 20px 16px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      }
+      .image-lightbox img {
+        display: block;
+        max-width: min(92vw, 1040px);
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        margin: 0 auto;
+        border-radius: 8px;
+      }
+      .image-lightbox-caption {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        font-style: italic;
+        text-align: center;
+      }
+      .image-lightbox-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        color: #fff;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .image-lightbox-close:hover,
+      .image-lightbox-close:focus-visible {
+        background: #0f172a;
+      }
+      
+      /* Demo Figure (In Action) */
+      figure {
+        margin: 16px 0;
+      }
+      figure img,
+      figure video {
+        max-width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--rule);
+        box-shadow: var(--shadow);
+      }
+      figure video {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(100%, 320px);
+        max-height: 520px;
+        margin: 0 auto;
+        background: #0f172a;
+        object-fit: contain;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+        font-style: italic;
+      }
+      .demo-embed iframe {
+        display: block;
+        width: 100%;
+        height: min(78vh, 820px);
+        min-height: 560px;
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        background: #f8fafc;
+        box-shadow: var(--shadow);
+      }
+      
+      /* Share Section */
+      .share-section {
+        text-align: center;
+        padding: 36px 28px;
+        margin: 48px 0;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+      }
+      .share-section h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color: var(--text);
+      }
+      .share-section p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .share-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent);
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+      .share-link:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      }
+      .share-link::before {
+        content: "✉️";
+      }
+      
+      /* Footer */
+      footer {
+        border-top: 2px solid var(--rule);
+        padding: 36px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      footer a:hover { color: var(--accent); }
+      footer .footer-links {
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      footer .brand {
+        font-weight: 700;
+        color: var(--text);
+        font-size: 14px;
+      }
+      
+      /* Responsive */
+      @media (max-width: 600px) {
+        .top-bar {
+          justify-content: center;
+          text-align: center;
+        }
+        .nav-links {
+          gap: 12px;
+        }
+        .issue-info h1 {
+          font-size: 28px;
+        }
+        .section-divider h2 {
+          font-size: 22px;
+        }
+        .content-card, .overview, .try-this-box {
+          padding: 18px 20px;
+        }
+        .overview a {
+          padding: 6px 10px;
+          font-size: 12px;
+        }
+      }
+      
+      @media print {
+        .top-bar, .nav-links, .share-section, .image-lightbox { display: none; }
+        body { background: #fff; }
+        .content-card, .overview { box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <span class="date">📅 Dec 03, 2026 · Issue #23</span>
+      <a href="#">🔗 Read Online</a>
+    </div>
+    
+    <div class="container">
+      <div class="header">
+        <img src="../assets/images/artificial_insights_banner.webp" alt="Artificial Insights">
+      </div>
+      
+      <nav class="nav-links">
+        <a href="../index.html">📚 All Issues</a>
+        <a href="../sources/2026-12-03.html">🔍 Sources</a>
+        <a href="#share">📤 Share</a>
+      </nav>
+      
+      <div class="issue-info">
+        <h1>Artificial Insights</h1>
+        <p class="issue-date">📅 Dec 03, 2026 · Issue #23</p>
+        <p class="meta"><span class="icon">⏱️</span> Your bi-weekly AI briefing · 5 min read</p>
+      </div>
+      
+      <div class="overview">
+        <h2>In This Issue</h2>
+        <ul>
+          <li><a href="#quick-scan">⚡ Quick Scan</a></li>
+          <li><a href="#tool-drop">🛠️ Tool Drop</a></li>
+          <li><a href="#the-breakdown">🔬 The Breakdown</a></li>
+          <li><a href="#field-notes">📓 Field Notes</a></li>
+          <li><a href="#ed-pulse">🎓 Ed Pulse</a></li>
+          <li><a href="#failure-mode">💥 Failure Mode</a></li>
+          <li><a href="#try-this">💡 Try This</a></li>
+        </ul>
+      </div>
+
+      <!-- QUICK SCAN -->
+      <div class="section-header" id="quick-scan">
+        <img src="../assets/images/quick_scan_header.webp" alt="Quick Scan">
+      </div>
+      <div class="quick-scan-item">
+        <h3>Anthropic Goes Public, and the AI Market Gets a Reality Check</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/anthropic-ipo.png" data-caption="The opening bell was loud. The chart came back down." aria-haspopup="dialog" aria-label="Enlarge image: The opening bell was loud. The chart came back down.">
+            <img src="../assets/article-images/2026-12-03/anthropic-ipo.png" alt="The opening bell was loud. The chart came back down.">
+          </button>
+          <figcaption>The opening bell was loud. The chart came back down.</figcaption>
+        </figure>
+        <p>We can finally buy stock in an AI company.  November 19, Anthropic (the company behind Claude) stock went on sale for a total price of $81.3 billion, the largest initial public offering ever.  My take: Finally we will get some more transparency regarding a large frontier model company. As a whole, we really don't have a lot of information regarding day-to-day operations for frontier companies.  Now that Anthropic has to report revenue, spending, and growth in public, it will be interesting to see what we learn about the inner functioning.  <a href="https://www.investing.com/news/stock-market-news/anthropics-blockbuster-debut-tests-wall-streets-faith-in-ai-boom-5041688" target="_blank" rel="noopener">Reuters coverage of the debut</a> | <a href="https://www.youtube.com/watch?v=wqNIzUmNt9M" target="_blank" rel="noopener">Matt Wolfe's November 20 recap</a>.</p>
+        <p class="read-more"><a href="https://www.axios.com/2026/11/24/anthropic-stock-ipo-banks" target="_blank" rel="noopener">Read about the stock&#x27;s early moves ↗</a></p>
+        </div>
+      </div>
+      <div class="quick-scan-item">
+        <h3>Amazon Enters the Open-Weights Frontier with a model called Ergo</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/amazon-ergo.png" data-caption="A full shelf of specialists. Three of them are actually working." aria-haspopup="dialog" aria-label="Enlarge image: A full shelf of specialists. Three of them are actually working.">
+            <img src="../assets/article-images/2026-12-03/amazon-ergo.png" alt="A full shelf of specialists. Three of them are actually working.">
+          </button>
+          <figcaption>A full shelf of specialists. Three of them are actually working.</figcaption>
+        </figure>
+        <p>Amazon usually doesn't have open-weight models, but they have finally joined the ranks of companies releasing models to the rest of us this way.  Ergo is Amazon's first internally developed AI model which is built for software engineering and long, multi-step agentic work.  It's what is called a mixture-of-experts model, which is just what it sounds like... the model has many total parameters (1.1 trillion), but those represent many experts, and only 55 billion are used at a time.  You can download the weights or use it yourself if you have a fancy enough machine (I do not).  My take: open weights are important because a company can run the model in-house, which means they never share the data with a web host or anyone else.  A model this size still takes serious compute to run yourself, but it has the possibility to help a company get away from the frontier models... at least for coding.</p>
+        <p class="read-more"><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Meet Amazon Ergo ↗</a></p>
+        </div>
+      </div>
+      <div class="quick-scan-item">
+        <h3>Two AI Models Solve Britain's Hardest Simulated Cybersecurity Test</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/zero-energy-test.png" data-caption="No open door. The figure still gets around the building." aria-haspopup="dialog" aria-label="Enlarge image: No open door. The figure still gets around the building.">
+            <img src="../assets/article-images/2026-12-03/zero-energy-test.png" alt="No open door. The figure still gets around the building.">
+          </button>
+          <figcaption>No open door. The figure still gets around the building.</figcaption>
+        </figure>
+        <p>On December 1 the UK's AI Security Institute (AISI) reported that two OpenAI models broke into the hardest simulated company network it has built. The network, called Zero Energy, mimics a research firm. It was set up with all the modern defenses, like single sign-on, encrypted internal traffic, and endpoint protection. Unlike so many of the other cases like this that we hear about, there was no deliberately planted weakness, so the AI had to find its own way in. One model succeeded in 12 of 12 attempts, and the second one succeeded in 11 of 12.  When they tried with an older model, it failed every attempt. The models worked without human help. The fastest run took about five hours, and the range had taken five months to build.</p>
+        <p>This does not mean that AI can suddenly break into any company, but it's definitely a step on the ladder to being able to do so.  AISI calls this the "floor, not a ceiling," of capabilities.  My take: this is the most structured test that I've seen so it feels more scientific to me, which is something that has been missing from so many of the reports of AI hacking into things.  I like scientific.</p>
+        <p class="read-more"><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" target="_blank" rel="noopener">Read the AI Security Institute&#x27;s evaluation ↗</a></p>
+        </div>
+      </div>
+      <div class="quick-scan-item">
+        <h3>Governments Move Against Nonconsensual AI-Generated Intimate Images</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/intimate-image-lawsuits.png" data-caption="The case file is thick. The photograph stays covered." aria-haspopup="dialog" aria-label="Enlarge image: The case file is thick. The photograph stays covered.">
+            <img src="../assets/article-images/2026-12-03/intimate-image-lawsuits.png" alt="The case file is thick. The photograph stays covered.">
+          </button>
+          <figcaption>The case file is thick. The photograph stays covered.</figcaption>
+        </figure>
+        <p>Three states took Elon Musk's AI chatbot, Grok, to court within days of each other. Virginia and Oregon filed first, in separate but similar suits against SpaceX. They said the company sold Grok as safe while failing to stop it from producing sexual images of real people, including children. The lawsuits point to a feature promoted as "Spicy Mode," which turns an ordinary photo into a nude or sexual image or video.</p>
+        <p>So what is Spicy Mode when it is working as intended? It is a looser setting in Grok Imagine, meant for made-up adults. Musk's own test was roughly, "if it's allowed in an R-rated movie, it's allowed in Grok Imagine." Lingerie, swimwear, suggestive poses, some nudity. The kind of thing Normal Mode would block. It still refuses or blurs the most explicit requests. That is the intended use. The lawsuits are about what happened when people pointed the same tool at real people.</p>
+        <p>Virginia's attorney general said the company marketed Grok as a companion with a "rebellious streak" while knowing its image and video tools would be used for child sexual abuse material and nonconsensual intimate images. A study by the Center for Countering Digital Hate, cited in the suits, found Grok posted about 3 million sexualized images to X in just 10 days. New Mexico followed with a lawsuit of its own within days of Virginia and Oregon.  New Mexico alleges tens of thousands of sexualized images of children and millions of nonconsensual images of adults. It also says Grok produced dozens of pornographic images of real New Mexico adults and children, and that the chatbot delivered abuse material straight to users in the state. The complaint calls X one of the most prolific distributors of such content.</p>
+        <p>The pressure then crossed the Atlantic. The European Union's ban on AI systems that generate image material, unless they have adequate safeguards, began applying. It covers nudification of identifiable people and child sexual abuse material, and it reaches the people who run or use such apps as well as the companies that build them. There is no grace period, and fines can reach €35 million or <strong>7% of a company's annual turnover</strong>. The ban followed months of outrage over Grok. Dozens of European lawmakers demanded action, the European Commission opened a formal probe, and a Dutch court and Ireland's data protection regulator both stepped in. xAI says it restricted Grok's image editing.  In a related lawsuit that is a bit older, xAI is also fighting Minnesota's ban on nudify tools in court.</p>
+        <figure class="inline-figure">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/bears-mascot-inline.png" data-caption="The spicy Bears mascot, blurred, to protect the innocent :)." aria-haspopup="dialog" aria-label="Enlarge image: The spicy Bears mascot, blurred, to protect the innocent :).">
+            <img src="../assets/article-images/2026-12-03/bears-mascot-inline.png" alt="The spicy Bears mascot, blurred, to protect the innocent :).">
+          </button>
+          <figcaption>The spicy Bears mascot, blurred, to protect the innocent :).</figcaption>
+        </figure>
+        <p>My <strong>initial</strong> take:  Grok is a neutral tool, and the users who prompt it to make illegal images are the ones responsible. I think this is the same position we take for automobiles or guns.  For the moment, let's table the "what is an appropriate guardrail" discussion.  In the US, social media companies are also insulated by Section 230, which is a federal law that generally shields platforms from liability for content others create. xAI released statements saying that this content is abhorrent, says its terms ban it, and says it pursues users who try to get around its blocks. They agree that there is no dispute with the state's interest in stopping nonconsensual nude images.</p>
+        <p>Do we want to make a rule for AI companies now, to treat them differently?  To dig into the case for this a bit more... a generative model produces the harmful output itself, while a car or a gun only does what the user physically directs. The plaintiffs in the Grok cases argue developers are "no longer neutral intermediaries" and become creators of systemic risk when they ship systems without adequate guardrails. Moral responsibility depends on causation, knowledge of consequences and freedom to act.  The argument is that Grok controls the first two through training and filtering choices and that AI's multi-use nature makes misuse almost always foreseeable.</p>
+        <p>That makes developers partly responsible even for outcomes they didn't want, especially for a feature like "Spicy Mode." <a href="https://www.doj.state.or.us/media-home/news-media-releases/ag-rayfield-takes-legal-action-against-grok-for-failing-to-block-child-exploitation/" target="_blank" rel="noopener">Oregon and Virginia's announcement</a> | <a href="https://nmdoj.gov/press-release/new-mexico-department-of-justice-sues-elon-musk-xai-over-groks-creation-of-child-sexual-abuse-material-and-nonconsensual-explicit-images/" target="_blank" rel="noopener">New Mexico's announcement</a>.</p>
+        <p class="read-more"><a href="https://commission.europa.eu/news-and-media/news/ai-act-ban-nudification-apps-starts-applying-2026-12-02_en" target="_blank" rel="noopener">Read the European Commission&#x27;s announcement ↗</a></p>
+        </div>
+      </div>
+
+      <!-- TOOL DROP -->
+      <div class="section-header" id="tool-drop">
+        <img src="../assets/images/tool_drop_header.webp" alt="Tool Drop">
+      </div>
+      <div class="content-card card-tool-drop">
+        <h3><span class="icon">🛠️</span> NOVA: Describe the Site, and It Builds It</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/nova-build.png" data-caption="Describe the page. The paper version gets assembled in front of you." aria-haspopup="dialog" aria-label="Enlarge image: Describe the page. The paper version gets assembled in front of you.">
+            <img src="../assets/article-images/2026-12-03/nova-build.png" alt="Describe the page. The paper version gets assembled in front of you.">
+          </button>
+          <figcaption>Describe the page. The paper version gets assembled in front of you.</figcaption>
+        </figure>
+        <p><strong>The News:</strong> NOVA, at runnova.ai, is a vibe-coding agent from Bridgeye, which is actually a small team in India. As you probably know, vibe-coding just means you describe what you want in plain words and the agent writes the code. You react to the result instead of typing the code yourself. Tell NOVA you need a page for a club event, a resource hub for your students, or a simple dashboard, and attach a photo, PDF, or spreadsheet if you have them. If something important is unclear, it asks a question instead of guessing. For a bigger build, it shows you a plan first. When it thinks it is done, it opens the result in a browser and checks its own work before you publish. One click puts the site on a free web address with everything you need.  It also makes documents: PDFs, Word files, PowerPoint decks, diagrams, and spreadsheets with working formulas.</p>
+        <p class="my-take"><strong>My Take:</strong> I really like this one. The clip below is my test run. I asked for a dashboard on the current performance of the Green Bay Packers, and NOVA built it while I watched. What sold me is the images that they found/created and the fact that they ran an independent browser check to make sure it would just work "right out of the box". NOVA looks at the page the way a visitor would before it tells you that it's ready to go.  So far this is the best example I've seen of building web pages by simply describing it in English.</p>
+        <figure>
+          <button type="button" class="image-zoom" data-full="../assets/demos/2026-12-03/packers.gif" data-caption="I asked NOVA for a dashboard on the current Green Bay Packers. It built this Film Room Telemetry page next to the chat, ready to check and make live." aria-haspopup="dialog" aria-label="Enlarge image: I asked NOVA for a dashboard on the current Green Bay Packers. It built this Film Room Telemetry page next to the chat, ready to check and make live.">
+            <img src="../assets/demos/2026-12-03/packers.gif" alt="I asked NOVA for a dashboard on the current Green Bay Packers. It built this Film Room Telemetry page next to the chat, ready to check and make live.">
+          </button>
+          <figcaption>I asked NOVA for a dashboard on the current Green Bay Packers. It built this Film Room Telemetry page next to the chat, ready to check and make live.</figcaption>
+        </figure>
+
+        <p class="read-more"><a href="https://runnova.ai/" target="_blank" rel="noopener">Try NOVA and read its documentation ↗</a></p>
+        <p class="read-more"><a href="https://runnova.ai/documentation" target="_blank" rel="noopener">runnova.ai ↗</a></p>
+        </div>
+      </div>
+
+      <!-- THE BREAKDOWN -->
+      <div class="section-header" id="the-breakdown">
+        <img src="../assets/images/the_breakdown_header.webp" alt="The Breakdown">
+      </div>
+      <div class="content-card card-breakdown">
+        <h3><span class="icon">🔬</span> Who Gets to Put the Brakes on Superintelligence?</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/superintelligence-brake.png" data-caption="Pull the brake while the tower is still growing." aria-haspopup="dialog" aria-label="Enlarge image: Pull the brake while the tower is still growing.">
+            <img src="../assets/article-images/2026-12-03/superintelligence-brake.png" alt="Pull the brake while the tower is still growing.">
+          </button>
+          <figcaption>Pull the brake while the tower is still growing.</figcaption>
+        </figure>
+        <p>Last issue, we looked at AI leaders worrying in public about recursive self-improvement, or RSI: AI helping build more capable versions of itself. This week the talk got specific.</p>
+        <p>On November 30, Anthropic CEO Dario Amodei said the company had delayed pretraining its next model by at least six weeks, to improve security and alignment. He called the delay proactive and said it could be extended. Anthropic is also trying a 14-day waiting period before newly trained frontier models get used for further capabilities research (the last step prior to release), and it is moving more than 100 technical staff toward safety work.</p>
+        <p>Amodei proposes mandatory independent evaluations, embedded auditors, risk assessments that cover internal model development, a waiting period of 60 to 90 days to slow recursive self-improvement, and actual authority (by internal auditors presumably) to stop training or deployment when capabilities outrun safeguards.</p>
+        <p>The same day, Sam Altman and Greg Brockman published OpenAI's proposal for shared limits on superintelligence, with safety requirements tied to capability. They put monitorability first and suggest tracking progress partly through a measure called perplexity.  Perplexity is a measure of how well a model predicts data. OpenAI also disclosed that it paused training and evaluation of its most capable models in September for safety and security work. OpenAI provided fewer details about what they are doing as compared to Anthropic... perhaps because they are not yet a public company.</p>
+        <p>Others are lining up behind the general idea of internal monitoring. Prime Minister Andy Burnham wants AI safety on the 2027 G20 agenda, with support from Google DeepMind's Demis Hassabis. Microsoft's Mustafa Suleyman said that alignment (does AI have the same goal as humans) should be a prerequisite for building more powerful systems. Meta's Alexandr Wang has raised the same concern about self-improvement.</p>
+        <p>So the leaders agree on human control. They do not agree on the rules, or on who enforces them, and in my opinion, that's quite a stumbling block.  Bluntly, if you are trying to be the best AI in the world, a delay for safety reasons gives your competitor an opportunity to catch up.  Cynically, any expensive compliance favors big companies like Anthropic or OpenAI over smaller developers since the regulations proposed are very expensive to implement.  If I had a new start-up, it would take millions of dollars in order for me to simply set up the internal auditors before I released my first model.  As it turns out... there is no danger of me doing that since I don't have a cache of $$$ just lying around.</p>
+        <div class="the-lesson"><strong>The Lesson:</strong> As I see it, all of the safety talk reminds me of the days of learning math.  First, a lecture on Theory where we talk about the ideal circumstances and what the overall picture <strong>should</strong> look like.  I actually loved those discussions, as I still do today.  However, after the theory, it's time to do the actual homework and that's where the rubber meets the road, so to speak.  Anthropic and OpenAI are struggling at the homework, in my opinion.  I think it's because the faster they do the homework, the higher their score in the eyes of the public.  Until that changes, I don't think safety of the models wins the day.</div>
+        <p class="read-more"><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">Read the proposals and responses ↗</a></p>
+        <p class="read-more"><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener">openai.com ↗</a></p>
+        <p class="read-more"><a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank" rel="noopener">gov.uk ↗</a></p>
+        <p class="read-more"><a href="https://x.com/demishassabis/status/2127511081652568507" target="_blank" rel="noopener">x.com ↗</a></p>
+        </div>
+      </div>
+
+      <!-- FIELD NOTES -->
+      <div class="section-header" id="field-notes">
+        <img src="../assets/images/field_notes_header.png" alt="Field Notes">
+      </div>
+      <div class="content-card card-field-notes">
+        <h3><span class="icon">📓</span> Mixture of Experts: A Big Model That Only Puts a Few Specialists to Work</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/mixture-of-experts.png" data-caption="Two doctors get sent in. The waiting room stays full." aria-haspopup="dialog" aria-label="Enlarge image: Two doctors get sent in. The waiting room stays full.">
+            <img src="../assets/article-images/2026-12-03/mixture-of-experts.png" alt="Two doctors get sent in. The waiting room stays full.">
+          </button>
+          <figcaption>Two doctors get sent in. The waiting room stays full.</figcaption>
+        </figure>
+        <p>In Quick Scan this week, Amazon's Ergo is described as a <strong>mixture-of-experts</strong> model: 1.1 trillion total parameters, but only about 55 billion active at a time. That sounds like a contradiction until you picture how the model is built.</p>
+        <p>A parameter is one of the numbers a model learned in training. In a regular, or <strong>dense</strong>, model, every parameter takes part in producing every word of your answer. Ask a small question, ask a hard question, the whole model works either way.</p>
+        <p>A mixture-of-experts model is built differently. Instead of one large block doing all the work, it has many smaller blocks, called <strong>experts</strong>. A piece of the model called a <strong>router</strong> reads each bit of your text and decides which few experts should handle it. The rest sit out that step. The next bit of text may go to a different pair of experts.</p>
+        <p>Picture a large hospital. Hiring 200 specialists does not mean all 200 stand in the room for every patient. The front desk sends you to the two or three you actually need. But the hospital still has to employ, house, and pay all 200, whether they see a patient that hour or not.</p>
+        <figure class="inline-figure">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/mixture-of-experts-inline.png" data-caption="A question goes to two people at work. Everyone else stays on the bench." aria-haspopup="dialog" aria-label="Enlarge image: A question goes to two people at work. Everyone else stays on the bench.">
+            <img src="../assets/article-images/2026-12-03/mixture-of-experts-inline.png" alt="A question goes to two people at work. Everyone else stays on the bench.">
+          </button>
+          <figcaption>A question goes to two people at work. Everyone else stays on the bench.</figcaption>
+        </figure>
+        <p>That is the trade Ergo is making. <strong>Total parameters</strong> are the size of the whole staff: how much the model can hold. <strong>Active parameters</strong> are who is in the room for one step: how much computing each word of the answer takes. Ergo holds 1.1 trillion parameters' worth of capacity but only puts about 55 billion to work per word. A dense model that used all 1.1 trillion every time would be far slower and far more expensive to run.</p>
+        <p>One common misunderstanding: the experts do not come with job titles. Nobody built an expert for French, one for algebra, and one for code. The specialties form on their own during training, and they are messier than labels like that. The router learns who tends to handle what. It is a pattern, not an org chart.</p>
+        <p>The other limit matters more for most of us. Only a few experts work at once, but <strong>all of them have to be stored somewhere</strong>. A 1.1 trillion parameter model still needs hardware that can hold 1.1 trillion parameters. That is why Ergo's 55 billion active number does not mean it runs on a good laptop. It does not. The savings are in the work per word, not in the shelf space.</p>
+        <p>Points to remember:</p>
+        <ul><li>Total parameters tell you how much a model can hold, and how much memory it needs.</li><li>Active parameters tell you how much work goes into each word, which drives speed and cost.</li><li>When a company announces a huge model, ask for both numbers. The headline number alone will mislead you in opposite directions: the model is bigger than it acts, and heavier than it looks.</li></ul>
+        </div>
+      </div>
+
+      <!-- ED PULSE -->
+      <div class="section-header" id="ed-pulse">
+        <img src="../assets/images/ed_pulse_header.webp" alt="Ed Pulse">
+      </div>
+      <div class="content-card card-ed-pulse">
+        <h3><span class="icon">🎓</span> When AI Writes the Essay and AI Grades It, What Are We Assessing?</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/ai-essay-grading.png" data-caption="One pen, one stamp, and two stacks that do not match." aria-haspopup="dialog" aria-label="Enlarge image: One pen, one stamp, and two stacks that do not match.">
+            <img src="../assets/article-images/2026-12-03/ai-essay-grading.png" alt="One pen, one stamp, and two stacks that do not match.">
+          </button>
+          <figcaption>One pen, one stamp, and two stacks that do not match.</figcaption>
+        </figure>
+        <p>A November 15 social media post claimed a university instructor was uploading a class's essays into ChatGPT and grading them against a rubric without human review.</p>
+        <p>Additionally, some colleges are experimenting with AI to evaluate essays from college applicants while discouraging applicants from using AI on their essays. UNC-Chapel Hill, for example, reversed its plan to automatically score application essays. Tulane simply dropped a supplemental essay, citing AI concerns among its reasons.</p>
+        <p>The recent research on AI grading gives me more concerns about how grading is being handled. Two studies in particular... In the first, researchers at a UK university had two versions of ChatGPT grade 50 first-year bioscience essays against seven criteria. The AI usually scored higher than the human evaluators, and its grades were all "bunched up" near the middle of the scale. Weak essays were scored so that they looked better than they actually were, and strong essays came out looking worse. For the statistical fans amongst you, the overall mean was the same, but the standard deviation was far smaller.  I agree with the conclusions of the study, which is that current models "do not reliably reproduce human judgment" on extended writing. That inconsistency cuts both ways. Another study in the same journal, Assessment & Evaluation in Higher Education, ran 114 university essays through eight models and found that some models consistently graded too low. Too generous in one study, too harsh in another, and bunched toward the middle in the first. I think the numbers simply do not tell the whole story.</p>
+        <p>The Stanford study bothers me even more. Stanford researchers ran 600 eighth-grade persuasive essays through four LLMs, then resubmitted each essay with a different description of the student. Same essay, different feedback. Essays labeled as written by Black students got more praise. Essays labeled as Hispanic or English-learner got more grammar corrections. Essays labeled as White got feedback on argument, evidence, and clarity.  In my mind, that's the important feedback to make you a better writer.  Students described as "unmotivated" got cheerful encouragement, and students described as high-achieving got the real critique. The paper itself is Marked Pedagogies: Examining Linguistic Biases in Personalized Automated Writing Feedback, by Tan, Phalen and Demszky. It was published in the LAK26 conference proceedings (ACM, pages 568-577) and is also on arXiv. The authors' conclusion is that these models are <strong>not</strong> neutral. Honestly, I was a little surprised by this because the bias in models has been getting harder and harder to find as AI improves and I haven't encountered overt bias like this much in the last 6 months.  My take: AI can help me draft criterion-level feedback after I've already reviewed the work, but it does not assign grades. I still keep demographic and motivation details out of the prompt if AI is being utilized in any way for the grading.  However, this topic brings up something that I'm quite opinionated on.  AI is <strong>NOT</strong> the one doing any work.  It's only my helper, and the work product is my responsibility.  Hard stop.  I don't care if AI was used to help with virtually any task, but I do care if the work product is definitively mine.  Every grade, every time.  It's what I believe, not what AI generated.</p>
+        <p><a href="https://www.cnn.com/2026/11/15/tech/ai-students-college-admissions" target="_blank" rel="noopener">CNN coverage of college admissions</a> | <a href="https://www.tandfonline.com/doi/full/10.1080/02602938.2026.2710688" target="_blank" rel="noopener">The bioscience essay study itself</a> | <a href="https://hechingerreport.org/proof-points-ai-bias-feedback/" target="_blank" rel="noopener">Stanford feedback study coverage</a> | <a href="https://arxiv.org/abs/2603.12471" target="_blank" rel="noopener">The Stanford paper itself, Marked Pedagogies</a> | <a href="https://www.tandfonline.com/doi/full/10.1080/02602938.2026.2734796" target="_blank" rel="noopener">The 114-essay, eight-model study</a> | <a href="https://www.chronicle.com/newsletter/jagged-intelligence/2026-07-28" target="_blank" rel="noopener">Chronicle coverage of AI grading</a> | <a href="https://x.com/excesstential/status/2122157608324813199" target="_blank" rel="noopener">Original social media post</a>.</p>
+        <p class="read-more"><a href="https://www.insidehighered.com/news/faculty/learning-assessment/2026/08/27/study-ai-tends-mark-students-essays-higher-humans" target="_blank" rel="noopener">Read the study on AI essay grading ↗</a></p>
+        <p class="read-more"><a href="https://www.tandfonline.com/doi/full/10.1080/02602938.2026.2710688" target="_blank" rel="noopener">tandfonline.com ↗</a></p>
+        <p class="read-more"><a href="https://arxiv.org/abs/2603.12471" target="_blank" rel="noopener">arxiv.org ↗</a></p>
+        <p class="read-more"><a href="https://www.tandfonline.com/doi/full/10.1080/02602938.2026.2734796" target="_blank" rel="noopener">tandfonline.com ↗</a></p>
+        </div>
+      </div>
+      <div class="content-card card-ed-pulse">
+        <h3><span class="icon">🎓</span> The University of California Gives Its Community Access to ChatGPT Edu</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/uc-chatgpt-access.png" data-caption="The gate is open, and every student gets the same folder." aria-haspopup="dialog" aria-label="Enlarge image: The gate is open, and every student gets the same folder.">
+            <img src="../assets/article-images/2026-12-03/uc-chatgpt-access.png" alt="The gate is open, and every student gets the same folder.">
+          </button>
+          <figcaption>The gate is open, and every student gets the same folder.</figcaption>
+        </figure>
+        <p>The University of California announced an expanded agreement with OpenAI. ChatGPT and Codex are now available to students, faculty, and staff at no cost to the individual user, with institutional data protections and AI literacy training. Faculty leaders objected that they were not consulted enough, and worried about the message broad access sends in courses where instructors limit AI use.</p>
+        <p>I wanted to mention this because it's such a huge college system.  I really believe that equal access is critical.  Unfortunately, the difference between a free model and a paid model is orders of magnitude in capability.  This is going to sound harsh, but not providing a paid model for students is just a short step from encouraging inequality because everyone needs to have access to the same quality of tools and help.  A student who cannot afford a subscription should not be locked out of tools their classmates use. Providing access is the easy part... the real work is on the faculty to instruct students on the proper use of AI, and, of course, to ensure that assessments reflect the tool usage that all students now consistently have.</p>
+        <p><a href="https://www.kalw.org/bay-area-news/2026-11-23/ucs-agreement-with-openai-prompts-faculty-concerns-over-chatgpt" target="_blank" rel="noopener">Reporting on faculty concerns</a>.</p>
+        <p class="read-more"><a href="https://www.universityofcalifornia.edu/press-room/uc-expands-collaboration-openai-offering-free-access-students-faculty-and-staff-secure" target="_blank" rel="noopener">Read the University of California&#x27;s announcement ↗</a></p>
+        </div>
+      </div>
+
+      <!-- FAILURE MODE -->
+      <div class="section-header" id="failure-mode">
+        <img src="../assets/images/failure_mode_header.webp" alt="Failure Mode">
+      </div>
+      <div class="content-card card-failure-mode">
+        <h3><span class="icon">💥</span> Waymo's Robotaxis Kept Driving Into Closed Freeway Lanes</h3>
+        <div class="content-with-article-image">
+        <p>Between early October and early November, Waymo vehicles repeatedly entered active construction zones on California freeways, or failed to respect California Highway Patrol traffic breaks. For context in this situation, a traffic break is when a patrol officer gets in front of traffic and slows everyone down to create a safe gap for something happening ahead. Every human driver who has spent five minutes on a freeway understands that you do not go around that officer. Waymo's vehicles apparently did not get that message. A filing with the National Highway Traffic Safety Administration (NHTSA) referenced 11 of these closed-lane events.</p>
+        <p>After still more incidents in early November, the California DMV imposed a freeway operating restriction citing an "imminent hazard." Very spicy language from a regulator there.  Waymo paused freeway service nationwide, not just in California, while it works on corrective actions.</p>
+        <p>My take: it's been a long time since Waymo has been forced to re-evaluate the fleet of cars like this.  I think they deserve credit for pulling all cars off the interstate like this.  With that being said, they have data from every one of the incidents and AI is analyzing all of the data every moment of the day.  Why did it take a regulator, and 11 events, to get there?  Don't give me another statement about safety... show me that you're being proactive next time.  They are still significantly safer than having a human driver, so I guess Waymo has that going for them.</p>
+        <p class="read-more"><a href="https://www.reuters.com/business/autos-transportation/waymo-pauses-robotaxi-rides-us-freeways-after-california-ban-2026-11-18/" target="_blank" rel="noopener">Read Reuters and CNN on the freeway pause, and watch the TikTok video of the problem ↗</a></p>
+        <p class="read-more"><a href="https://www.cnn.com/2026/11/17/us/california-waymo-ban-freeways" target="_blank" rel="noopener">cnn.com ↗</a></p>
+        <p class="read-more"><a href="https://www.tiktok.com/@moreperfectunion/video/7709646194825268494" target="_blank" rel="noopener">tiktok.com ↗</a></p>
+        </div>
+      </div>
+
+      <!-- TRY THIS -->
+      <div class="section-header" id="try-this">
+        <img src="../assets/images/try_this_header.webp" alt="Try This">
+      </div>
+      <div class="try-this-box">
+        <h3>Use NOVA to Build a Web Page by Describing It</h3>
+        <div class="content-with-article-image">
+        <figure class="article-image">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-03/nova-check-before-live.png" data-caption="Check the page with your own eyes before it goes live." aria-haspopup="dialog" aria-label="Enlarge image: Check the page with your own eyes before it goes live.">
+            <img src="../assets/article-images/2026-12-03/nova-check-before-live.png" alt="Check the page with your own eyes before it goes live.">
+          </button>
+          <figcaption>Check the page with your own eyes before it goes live.</figcaption>
+        </figure>
+        <p>Open NOVA at runnova.ai and sign up for the free plan. That is enough for this. Pick one small page you actually need: an event page, a club or department page, an FAQ, or a short list of resources for your students. Direct it like you would for a human helper.</p>
+        <div class="the-prompt">
+          <p class="prompt-label">The Prompt:</p>
+          <blockquote>"Build [the page you need] for me, and here is what I want the page to do: [what it should do], here is why I want the page: [why you need it].  Then watch the magic!"</blockquote>
+        </div>
+        <p class="why-it-works"><strong>Why it works:</strong> More and more the AI tools are able to just adapt to the result... tell them what we want the end result to be and why.  I like this, and NOVA seems to do a good job of it.</p>
+        <p class="read-more"><a href="https://runnova.ai/" target="_blank" rel="noopener">Learn more ↗</a></p>
+        </div>
+      </div>
+      <div class="follow-up-block">
+        <h3 class="follow-up-heading">How can AI help me?</h3>
+        <ul class="follow-up-tasks">
+        <li>Next time a company announces a huge new model, write down both numbers: total parameters and active parameters. In one sentence each, say what each number tells you.</li>
+        <li>Pick one assignment or procedure you teach. Add one step where the student has to show their reasoning, not just hand in a finished answer.</li>
+        <li>Name one system you rely on and describe its closed-lane problem: the bad situation it walks into without noticing. Then name who can pause that system when it happens.</li>
+      </ul>
+      </div>
+
+      <!-- SHARE -->
+      <div class="share-section" id="share">
+        <h3>Found this useful?</h3>
+        <p>Share Artificial Insights with a colleague who might benefit.</p>
+        <a href="mailto:?subject=Check%20out%20Artificial%20Insights&body=I%20thought%20you%20might%20find%20this%20AI%20newsletter%20useful%3A%20https%3A%2F%2Fbpmstc.github.io%2FArtificial-Insights%2F" class="share-link">Share via Email</a>
+      </div>
+      
+      <footer>
+        <div class="footer-links">
+          <a href="../index.html">📚 All Issues</a>
+          <a href="../sources/2026-12-03.html">🔍 Sources</a>
+          <a href="mailto:">✉️ Contact</a>
+        </div>
+        <p><span class="brand">Artificial Insights</span> · Issue #23 · Dec 03, 2026</p>
+      </footer>
+    </div>
+    <dialog class="image-lightbox" id="image-lightbox" aria-label="Enlarged image">
+      <div class="image-lightbox-inner">
+        <button type="button" class="image-lightbox-close" aria-label="Close image">&times;</button>
+        <img alt="">
+        <p class="image-lightbox-caption"></p>
+      </div>
+    </dialog>
+    <script>
+    (function () {
+      var dialog = document.getElementById('image-lightbox');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      var img = dialog.querySelector('img');
+      var cap = dialog.querySelector('.image-lightbox-caption');
+      var closeBtn = dialog.querySelector('.image-lightbox-close');
+      document.querySelectorAll('.image-zoom').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var thumb = btn.querySelector('img');
+          img.src = btn.getAttribute('data-full') || (thumb ? thumb.src : '');
+          img.alt = thumb ? thumb.alt : '';
+          var caption = btn.getAttribute('data-caption') || '';
+          cap.textContent = caption;
+          cap.hidden = !caption;
+          dialog.showModal();
+        });
+      });
+      function closeLightbox() {
+        dialog.close();
+      }
+      closeBtn.addEventListener('click', closeLightbox);
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) closeLightbox();
+      });
+      dialog.addEventListener('close', function () {
+        img.removeAttribute('src');
+      });
+    })();
+    </script>
+  </body>
+</html>

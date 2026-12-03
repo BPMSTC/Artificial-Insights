@@ -271,9 +271,16 @@ def format_date_display(date_str: str) -> str:
 
 
 def format_text(text: str) -> str:
-    """Convert markdown formatting to HTML (bold, italics)."""
+    """Convert markdown formatting to HTML (links, bold, italics)."""
     if not text:
         return text
+
+    def _md_link(match: re.Match) -> str:
+        label = match.group(1)
+        url = html.escape(match.group(2), quote=True)
+        return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+
+    text = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', _md_link, text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)', r'<em>\1</em>', text)
     return text
@@ -402,14 +409,23 @@ def format_body_html(text: str, issue_date: str = '') -> str:
 
 
 def linkify_plain_urls(text: str) -> str:
-    """Turn bare http(s) URLs into anchor tags for follow-up and similar plain-text lines."""
+    """Turn bare http(s) URLs into anchor tags for follow-up and similar plain-text lines.
+
+    Only linkifies text outside HTML tags, so a URL already inside an
+    href attribute (from a markdown link) is left alone.
+    """
     if not text:
         return text
-    return re.sub(
-        r'(https?://[^\s<>"\'\)]+)',
-        r'<a href="\1" target="_blank" rel="noopener">\1</a>',
-        text,
-    )
+    parts = re.split(r'(<[^>]+>)', text)
+    for i, part in enumerate(parts):
+        if part.startswith('<'):
+            continue
+        parts[i] = re.sub(
+            r'(https?://[^\s<>"\'\)]+)',
+            r'<a href="\1" target="_blank" rel="noopener">\1</a>',
+            part,
+        )
+    return ''.join(parts)
 
 
 MAX_ISSUE_SOURCE_LINKS = 4

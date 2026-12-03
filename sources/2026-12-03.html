@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sources — Artificial Insights #23</title>
+    <style>
+      :root {
+        --text: #0f172a;
+        --muted: #64748b;
+        --rule: #e2e8f0;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-soft: #dbeafe;
+        --card: #ffffff;
+        --bg: #f8fafc;
+        --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--text);
+        margin: 0;
+        background: var(--bg);
+        line-height: 1.7;
+      }
+      .top-bar {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .top-bar a {
+        color: #94a3b8;
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .top-bar a:hover { color: #fff; }
+      .top-bar .date { color: #94a3b8; }
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
+      }
+      .header {
+        text-align: center;
+        padding: 32px 0 24px;
+      }
+      .header img {
+        max-width: 100%;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 2px solid var(--rule);
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 6px;
+        transition: all 0.15s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      h1 {
+        font-size: 32px;
+        margin: 32px 0 8px;
+        letter-spacing: -0.5px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 32px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 28px 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      ul {
+        margin: 0 0 20px;
+        padding-left: 24px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+      }
+      footer {
+        border-top: 2px solid var(--rule);
+        padding: 36px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 48px;
+      }
+      footer a {
+        color: var(--muted);
+      }
+      footer a:hover { color: var(--accent); }
+      footer .footer-links {
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      footer .brand {
+        font-weight: 700;
+        color: var(--text);
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        h1 { font-size: 26px; }
+        h3 { font-size: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <span class="date">📅 Dec 03, 2026 · Issue #23</span>
+      <a href="../issues/2026-12-03.html">← Back to Issue</a>
+    </div>
+    
+    <div class="container">
+      <div class="header">
+        <img src="../assets/images/artificial_insights_banner.webp" alt="Artificial Insights">
+      </div>
+      
+      <nav class="nav-links">
+        <a href="../index.html">📚 All Issues</a>
+        <a href="../issues/2026-12-03.html">📰 This Issue</a>
+      </nav>
+      
+      <h1>🔍 Sources</h1>
+      <p class="meta">References and links from Issue #23</p>
+      
+      <h3>⚡ Quick Scan</h3>
+      <ul>
+        <li><a href="https://www.axios.com/2026/11/24/anthropic-stock-ipo-banks" target="_blank" rel="noopener">Anthropic Goes Public, and the AI Market Gets a Reality Check ↗</a></li>
+        <li><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon Enters the Open-Weights Frontier with a model called Ergo ↗</a></li>
+        <li><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" target="_blank" rel="noopener">Two AI Models Solve Britain's Hardest Simulated Cybersecurity Test ↗</a></li>
+        <li><a href="https://commission.europa.eu/news-and-media/news/ai-act-ban-nudification-apps-starts-applying-2026-12-02_en" target="_blank" rel="noopener">Governments Move Against Nonconsensual AI-Generated Intimate Images ↗</a></li>
+      </ul>
+      <h3>🛠️ Tool Drop</h3>
+      <ul>
+        <li><a href="https://runnova.ai/" target="_blank" rel="noopener">NOVA: Describe the Site, and It Builds It ↗</a></li>
+        <li><a href="https://runnova.ai/documentation" target="_blank" rel="noopener">NOVA: Describe the Site, and It Builds It ↗</a></li>
+      </ul>
+      <h3>🔬 The Breakdown</h3>
+      <ul>
+        <li><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">Who Gets to Put the Brakes on Superintelligence? ↗</a></li>
+        <li><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener">Who Gets to Put the Brakes on Superintelligence? ↗</a></li>
+        <li><a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank" rel="noopener">Who Gets to Put the Brakes on Superintelligence? ↗</a></li>
+        <li><a href="https://x.com/demishassabis/status/2127511081652568507" target="_blank" rel="noopener">Who Gets to Put the Brakes on Superintelligence? ↗</a></li>
+        <li><a href="https://www.axios.com/2026/12/01/microsoft-ai-ceo-mustafa-suleyman-axios-show" target="_blank" rel="noopener">Who Gets to Put the Brakes on Superintelligence? ↗</a></li>
+        <li><a href="https://x.com/alexandr_wang/status/2124636606959345776" target="_blank" rel="noopener">Who Gets to Put the Brakes on Superintelligence? ↗</a></li>
+      </ul>
+      <h3>🎓 Ed Pulse</h3>
+      <ul>
+        <li><a href="https://www.insidehighered.com/news/faculty/learning-assessment/2026/08/27/study-ai-tends-mark-students-essays-higher-humans" target="_blank" rel="noopener">When AI Writes the Essay and AI Grades It, What Are We Assessing? ↗</a></li>
+        <li><a href="https://www.tandfonline.com/doi/full/10.1080/02602938.2026.2710688" target="_blank" rel="noopener">When AI Writes the Essay and AI Grades It, What Are We Assessing? ↗</a></li>
+        <li><a href="https://arxiv.org/abs/2603.12471" target="_blank" rel="noopener">When AI Writes the Essay and AI Grades It, What Are We Assessing? ↗</a></li>
+        <li><a href="https://www.tandfonline.com/doi/full/10.1080/02602938.2026.2734796" target="_blank" rel="noopener">When AI Writes the Essay and AI Grades It, What Are We Assessing? ↗</a></li>
+        <li><a href="https://www.universityofcalifornia.edu/press-room/uc-expands-collaboration-openai-offering-free-access-students-faculty-and-staff-secure" target="_blank" rel="noopener">The University of California Gives Its Community Access to ChatGPT Edu ↗</a></li>
+      </ul>
+      <h3>💥 Failure Mode</h3>
+      <ul>
+        <li><a href="https://www.reuters.com/business/autos-transportation/waymo-pauses-robotaxi-rides-us-freeways-after-california-ban-2026-11-18/" target="_blank" rel="noopener">Waymo's Robotaxis Kept Driving Into Closed Freeway Lanes ↗</a></li>
+        <li><a href="https://www.cnn.com/2026/11/17/us/california-waymo-ban-freeways" target="_blank" rel="noopener">Waymo's Robotaxis Kept Driving Into Closed Freeway Lanes ↗</a></li>
+        <li><a href="https://www.tiktok.com/@moreperfectunion/video/7709646194825268494" target="_blank" rel="noopener">Waymo's Robotaxis Kept Driving Into Closed Freeway Lanes ↗</a></li>
+      </ul>
+      <h3>💡 Try This</h3>
+      <ul>
+        <li><a href="https://runnova.ai/" target="_blank" rel="noopener">Use NOVA to Build a Web Page by Describing It ↗</a></li>
+      </ul>
+
+      <footer>
+        <div class="footer-links">
+          <a href="../index.html">📚 All Issues</a>
+          <a href="../issues/2026-12-03.html">📰 This Issue</a>
+        </div>
+        <p><span class="brand">Artificial Insights</span> · Issue #23 · Dec 03, 2026</p>
+      </footer>
+    </div>
+  </body>
+</html>
