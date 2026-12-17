@@ -213,30 +213,42 @@ def parse_items(section_content: str, section_name: str) -> list:
     item_blocks = re.split(r'^- Title:', section_content, flags=re.MULTILINE)
     
     for block in item_blocks[1:]:  # Skip first empty split
-        item = {'Title': '', 'URLs': []}  # URLs is a list to handle multiple
-        
+        item = {'Title': '', 'URLs': [], 'LinkLabels': []}  # URLs and LinkLabels stay parallel
+        pending_link_text = ''
+
+        def _save_field(field_name: str, parts: list):
+            nonlocal pending_link_text
+            if field_name == 'URL':
+                url_val = ' '.join(parts).strip()
+                if url_val:
+                    item['URLs'].append(url_val)
+                    item['LinkLabels'].append(pending_link_text)
+                pending_link_text = ''
+            elif field_name == 'LinkText':
+                val = _join_field_value(parts).strip()
+                pending_link_text = val
+                if not item.get('LinkText') and val:
+                    item['LinkText'] = val
+            else:
+                item[field_name] = _join_field_value(parts).strip()
+
         # First line is the title
         lines = block.strip().split('\n')
         if lines:
             item['Title'] = lines[0].strip()
-        
+
         # Parse other fields
         current_field = None
         current_value = []
-        
+
         for line in lines[1:]:
             # Check for field markers
             field_match = re.match(rf'^\s*({field_pattern}):\s*(.*)$', line)
             if field_match:
                 # Save previous field if exists
                 if current_field:
-                    if current_field == 'URL':
-                        url_val = ' '.join(current_value).strip()
-                        if url_val:
-                            item['URLs'].append(url_val)
-                    else:
-                        item[current_field] = _join_field_value(current_value).strip()
-                
+                    _save_field(current_field, current_value)
+
                 current_field = field_match.group(1)
                 current_value = [field_match.group(2).strip()] if field_match.group(2).strip() else []
             elif current_field and line.strip():
@@ -244,16 +256,11 @@ def parse_items(section_content: str, section_name: str) -> list:
             elif current_field and not line.strip():
                 if current_value and current_value[-1] != '\n\n':
                     current_value.append('\n\n')
-        
+
         # Save last field
         if current_field:
-            if current_field == 'URL':
-                url_val = ' '.join(current_value).strip()
-                if url_val:
-                    item['URLs'].append(url_val)
-            else:
-                item[current_field] = _join_field_value(current_value).strip()
-        
+            _save_field(current_field, current_value)
+
         # Only add items with a title
         if item['Title']:
             items.append(item)
@@ -446,15 +453,20 @@ def _story_links_html(
     max_links: int = MAX_ISSUE_SOURCE_LINKS,
     default_label: str = 'Read More',
     extra_labels: dict | None = None,
+    link_labels: list | None = None,
 ) -> str:
     """Render up to max_links source anchors on the issue page (stacked read-more rows)."""
     if not urls:
         return ''
     extra_labels = extra_labels or {}
+    link_labels = link_labels or []
     shown = urls[:max_links]
     parts = []
     for i, url in enumerate(shown):
-        if len(shown) == 1:
+        per_label = link_labels[i].strip() if i < len(link_labels) and link_labels[i] else ''
+        if per_label:
+            label = per_label
+        elif len(shown) == 1:
             label = link_text or default_label
         elif i == 0 and link_text:
             label = link_text
@@ -603,7 +615,7 @@ def generate_quick_scan_html(item: dict, issue_date: str) -> str:
     urls = item.get('URLs', [])
     article_img = _article_image_html(item, issue_date)
 
-    link_html = _story_links_html(urls, link_text)
+    link_html = _story_links_html(urls, link_text, link_labels=item.get('LinkLabels'))
 
     teaser_html = format_body_html(teaser, issue_date) if teaser else ''
     content_inner = f'''        <div class="content-with-article-image">
@@ -633,7 +645,7 @@ def generate_tool_drop_html(item: dict, issue_date: str) -> str:
     embed = (item.get('Embed') or '').strip()
     article_img = _article_image_html(item, issue_date)
 
-    link_html = _story_links_html(urls, link_text, default_label='Learn More')
+    link_html = _story_links_html(urls, link_text, default_label='Learn More', link_labels=item.get('LinkLabels'))
 
     my_take_html = ''
     if my_take:
@@ -678,7 +690,7 @@ def generate_breakdown_html(item: dict, issue_date: str) -> str:
     if the_lesson:
         lesson_html = f'\n        <div class="the-lesson"><strong>The Lesson:</strong> {format_text(the_lesson)}</div>'
     
-    link_html = _story_links_html(urls, link_text)
+    link_html = _story_links_html(urls, link_text, link_labels=item.get('LinkLabels'))
 
     content_inner = f'''        <div class="content-with-article-image">
 {article_img}        {format_body_html(analysis, issue_date)}{lesson_html}{link_html}
@@ -698,7 +710,7 @@ def generate_ed_pulse_html(item: dict, issue_date: str) -> str:
     urls = item.get('URLs', [])
     article_img = _article_image_html(item, issue_date)
     
-    link_html = _story_links_html(urls, link_text)
+    link_html = _story_links_html(urls, link_text, link_labels=item.get('LinkLabels'))
 
     content_inner = f'''        <div class="content-with-article-image">
 {article_img}        {format_body_html(content, issue_date)}{link_html}
@@ -718,7 +730,7 @@ def generate_field_notes_html(item: dict, issue_date: str) -> str:
     urls = item.get('URLs', [])
     article_img = _article_image_html(item, issue_date)
 
-    link_html = _story_links_html(urls, link_text)
+    link_html = _story_links_html(urls, link_text, link_labels=item.get('LinkLabels'))
 
     content_inner = f'''        <div class="content-with-article-image">
 {article_img}        {format_body_html(content, issue_date)}{link_html}
@@ -766,7 +778,7 @@ def generate_in_action_html(item: dict, issue_date: str) -> str:
     urls = item.get('URLs', [])
     article_img = _article_image_html(item, issue_date)
 
-    link_html = _story_links_html(urls, link_text, default_label='Learn More')
+    link_html = _story_links_html(urls, link_text, default_label='Learn More', link_labels=item.get('LinkLabels'))
 
     if image:
         demo_path = Path(__file__).parent.parent / 'assets' / 'demos' / issue_date / image
@@ -812,6 +824,7 @@ def generate_failure_mode_html(item: dict, issue_date: str) -> str:
             'deflock.org': 'See cameras on DeFlock',
             'haveibeenflocked.com': 'Check a plate on Have I Been Flocked?',
         },
+        link_labels=item.get('LinkLabels'),
     )
 
     embed_html = '\n' + _embed_html(embed, '' if image else caption, title) if embed else ''
@@ -857,6 +870,7 @@ def generate_tinfoil_html(item: dict, issue_date: str) -> str:
             'openai.com': "OpenAI's statement",
             'pm.gov.au': "Read the Prime Minister's account",
         },
+        link_labels=item.get('LinkLabels'),
     )
     uneasy_html = ''
     if uneasy:
@@ -916,7 +930,12 @@ def generate_try_this_html(item: dict, issue_date: str) -> str:
     if why_it_works:
         why_html = f'\n        <p class="why-it-works"><strong>Why it works:</strong> {format_text(why_it_works)}</p>'
     
-    url_html = _story_links_html(urls, default_label='Learn more')
+    url_html = _story_links_html(
+        urls,
+        item.get('LinkText', ''),
+        default_label='Learn more',
+        link_labels=item.get('LinkLabels'),
+    )
     
     content_inner = f'''        <div class="content-with-article-image">
 {article_img}        {intro_html}{demo_html}{prompt_html}{why_html}{url_html}
@@ -2105,9 +2124,13 @@ def generate_sources_html(data: dict) -> str:
         url_entries = []
         for item in items:
             item_urls = item.get('URLs', [])
-            label = item.get('Title', '')
-            for url in item_urls:
+            item_labels = item.get('LinkLabels', [])
+            title = item.get('Title', '')
+            has_distinct_labels = len(item_urls) > 1 and any(item_labels[1:])
+            for idx, url in enumerate(item_urls):
                 if url:
+                    per_label = item_labels[idx].strip() if idx < len(item_labels) and item_labels[idx] else ''
+                    label = f"{title} — {per_label}" if (has_distinct_labels and per_label) else title
                     url_entries.append((url, label))
         
         if url_entries:
