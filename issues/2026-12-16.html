@@ -940,7 +940,25 @@
           </button>
           <figcaption>Most requests sip power; a few heavy jobs pull the average way up.</figcaption>
         </figure>
-        <p>OpenAI sampled ChatGPT and Codex requests from July. Half used 0.33 watt-hours of electricity or less. The average was 2.9 watt-hours, nearly nine times the median. A small share of long jobs pulled it up that far. Median water use at the data center was 0.002 milliliters per request. That figure leaves out the water used to generate the electricity. The next time somebody quotes a number per prompt, I want to know which number they picked.</p>
+        <p>OpenAI sampled ChatGPT and Codex requests from July, and the gap between a typical prompt and a heavy average explains why headlines on AI energy use contradict each other. Half of requests used <strong>0.33 watt-hours</strong> of electricity or less, while the average was <strong>2.9 watt-hours</strong>, nearly nine times the median because a small share of long jobs pulled it up.</p>
+        <p>Water tells an even sharper story depending on what gets counted. Median onsite water use at the data center was <strong>0.002 milliliters</strong> per request (mean: <strong>0.97 mL</strong>), which leaves out the water used to generate the electricity. Count that indirect power-grid water and the median jumps to <strong>0.91 mL</strong>, with the mean/90th-percentile reaching <strong>11 mL</strong>. Carbon emissions follow the same curve: <strong>0.15 g CO2e</strong> at the median versus <strong>1.5 g CO2e</strong> at the mean/90th percentile.</p>
+        <figure class="inline-figure wide">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-16/ai-energy-water-chart-inline.png" data-caption="Median vs. mean/90th-percentile electricity, water, and carbon emissions per AI request (OpenAI July sample, p. 11)." aria-haspopup="dialog" aria-label="Enlarge image: Median vs. mean/90th-percentile electricity, water, and carbon emissions per AI request (OpenAI July sample, p. 11).">
+            <img src="../assets/article-images/2026-12-16/ai-energy-water-chart-inline.png" alt="Median vs. mean/90th-percentile electricity, water, and carbon emissions per AI request (OpenAI July sample, p. 11).">
+          </button>
+          <figcaption>Median vs. mean/90th-percentile electricity, water, and carbon emissions per AI request (OpenAI July sample, p. 11).</figcaption>
+        </figure>
+        <p><strong>Equivalents from the paper:</strong></p>
+        <ul><li><strong>Median energy (0.33 Wh):</strong> about 15 seconds of TV watching, based on an average U.S. TV drawing 81 W.</li><li><strong>Mean energy (2.9 Wh):</strong> about 2 minutes 9 seconds of TV.</li><li><strong>Median onsite water (0.002 mL):</strong> about one sesame seed.</li><li><strong>Mean onsite water (0.97 mL):</strong> less than a fifth of a teaspoon, at about 4.93 mL per U.S. teaspoon.</li><li><strong>Median indirect water (0.91 mL):</strong> about one-fifth of a teaspoon.</li><li><strong>Median emissions (0.15 g CO2e):</strong> about 2 feet of driving an average gas car, using the EPA figure of about 4 meters (one car length) per gram.</li></ul>
+        <p><strong>Extra everyday conversions:</strong> These are my own conversions from the paper's numbers, not figures from OpenAI, using common rules of thumb (a 10 W LED bulb, a 1,000 W microwave, a roughly 15 Wh phone battery, and about 0.05 mL per drop of water):</p>
+        <ul><li><strong>Median energy (0.33 Wh):</strong> a 10 W LED bulb for about 2 minutes, a microwave for about 1 second, or about 2% of a phone charge.</li><li><strong>Mean/90th-percentile energy (2.7 to 2.9 Wh):</strong> a 10 W LED bulb for about 17 minutes, a microwave for about 10 seconds, or about 19% of a phone charge.</li><li><strong>Median indirect water (0.91 mL):</strong> about 18 drops of water.</li><li><strong>Mean/90th-percentile indirect water (11 mL):</strong> about 2 teaspoons, or roughly 2/3 of a tablespoon.</li><li><strong>Mean/90th-percentile emissions (1.5 g CO2e):</strong> about 6 meters, or 20 feet, of driving.</li></ul>
+        <figure class="inline-figure wide">
+          <button type="button" class="image-zoom" data-full="../assets/article-images/2026-12-16/ai-everyday-equivalents-chart-inline.png" data-caption="Side-by-side everyday comparisons for a typical (median) prompt versus a heavy-tail average (mean / 90th percentile)." aria-haspopup="dialog" aria-label="Enlarge image: Side-by-side everyday comparisons for a typical (median) prompt versus a heavy-tail average (mean / 90th percentile).">
+            <img src="../assets/article-images/2026-12-16/ai-everyday-equivalents-chart-inline.png" alt="Side-by-side everyday comparisons for a typical (median) prompt versus a heavy-tail average (mean / 90th percentile).">
+          </button>
+          <figcaption>Side-by-side everyday comparisons for a typical (median) prompt versus a heavy-tail average (mean / 90th percentile).</figcaption>
+        </figure>
+        <p>The next time somebody quotes a number per prompt, I want to know which number they picked.</p>
         <p class="read-more"><a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noopener">See the energy and water figures on page 11 ↗</a></p>
         </div>
       </div>

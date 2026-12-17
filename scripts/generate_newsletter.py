@@ -409,7 +409,11 @@ def format_body_html(text: str, issue_date: str = '') -> str:
             alt, src = pieces[i], pieces[i + 1]
             src = src.strip()
             src_name = Path(src).name.lower()
-            wide = src_name.endswith('baconsoda.webp') or 'guided-learning' in src_name
+            wide = (
+                src_name.endswith('baconsoda.webp')
+                or 'guided-learning' in src_name
+                or '-chart' in src_name
+            )
             parts.append(_inline_figure_html(src, alt, issue_date, wide=wide))
             i += 2
     return '\n        '.join(parts)
